@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Disease Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>Crop Health Analyzer</h1>
+            </div>
+            <p class="subtitle">AI-powered crop disease detection using Kindwise API</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <h3>Upload Crop Image</h3>
+                        <p>Drag and drop your crop image here or click to browse</p>
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <button class="upload-btn" onclick="document.getElementById('imageInput').click()">
+                            Choose Image
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="image-preview" id="imagePreview" style="display: none;">
+                    <img id="previewImg" alt="Preview">
+                    <button class="remove-btn" onclick="removeImage()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <form id="detectionForm">
+                    <div class="form-group">
+                        <label for="plantId">Plant ID (Optional)</label>
+                        <input type="text" id="plantId" placeholder="Enter plant ID if known">
+                    </div>
+                    
+                    <div class="location-group">
+                        <div class="form-group">
+                            <label for="latitude">Latitude (Optional)</label>
+                            <input type="number" id="latitude" step="any" placeholder="e.g., 34.052235">
+                        </div>
+                        <div class="form-group">
+                            <label for="longitude">Longitude (Optional)</label>
+                            <input type="number" id="longitude" step="any" placeholder="e.g., -118.243683">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="analyze-btn" id="analyzeBtn" disabled>
+                        <i class="fas fa-search"></i>
+                        Analyze Crop Health
+                    </button>
+                </form>
+            </div>
+
+            <div class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Analyzing your crop image...</p>
+                <p class="loading-subtext">This may take a few moments</p>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h3><i class="fas fa-clipboard-list"></i> Analysis Results</h3>
+                <div class="results-content" id="resultsContent">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+
+            <div class="error-section" id="errorSection" style="display: none;">
+                <div class="error-content">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Error</h3>
+                    <p id="errorMessage"></p>
+                    <button class="retry-btn" onclick="resetForm()">Try Again</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Kindwise API | Built with AI for Agriculture</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
